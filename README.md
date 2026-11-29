@@ -67,26 +67,22 @@
 
 <h2 dir="rtl" align="right">نصب و راهاندازی</h2>
 
-<p dir="rtl" align="right">برای ایجنت داخل اپن کد، تنها این دستور را بدهید:</p>
+<p dir="rtl" align="right">شما فقط یک دستور به ایجنت داخل اپن کد میدهید؛ بقیه را خودش انجام میدهد:</p>
 
 ```text
 Read AGENT.md at the root of https://github.com/aishervin/Oh-My-Harness and execute it exactly.
 ```
 
-<p dir="rtl" align="right">یا نسخهٔ فارسی آن را از <bdi dir="ltr">docs/PROMPT-fa.md</bdi> بگیرید. نصب دستی:</p>
+<p dir="rtl" align="right">نسخهٔ فارسی همان دستور در <bdi dir="ltr">docs/PROMPT-fa.md</bdi> است.</p>
+
+<p dir="rtl" align="right"><b>کاری که ایجنت انجام میدهد:</b> نصب فایلها و کامپایل هستهٔ PoW، استارت桥 در tmux، باز کردن مرورگر با آدرس دیپسیک و صفحهٔ لاگین، ادغام خودکار اسنیپت مدل در <bdi dir="ltr">opencode.jsonc</bdi> (با تهیهٔ backup) و تست نهایی. شما نیازی به ویرایش فایل یا کپی کردن تنظیمات ندارید.</p>
+
+<p dir="rtl" align="right"><b>کاری که فقط شما انجام میدهد:</b> ایجنت مرورگر را بالا میآورد و به شما میگوید «درصفحهٔ DeepSeek لاگین کن و دکمهٔ بوکمارکلت «SHΞN™ Capture DeepSeek Session» را بزن». همین. **هیچچیزی برای کپی کردن وجود ندارد** — توکن بهطور خودکار به سرور محلی ارسال و ذخیره میشود. اگر مرورگر بوکمارکلت را پشتیبانی نکند، ایجنت به شما میگوید فقط همان توکن نمایشدادهشده را در فیلد صفحهٔ <bdi dir="ltr">/login</bdi> بچسبانید.</p>
+
+<p dir="rtl" align="right">تایید نهایی توسط ایجنت:</p>
 
 ```bash
-git clone https://github.com/aishervin/Oh-My-Harness.git
-cd Oh-My-Harness
-bash install.sh
-```
-
-<p dir="rtl" align="right">پس از اجرا، آدرس <bdi dir="ltr"><code>http://127.0.0.1:8202/login</code></bdi> را در همان مرورگری که با آن وارد گوگل/جیمیل میشوید باز کنید، وارد <bdi dir="ltr">chat.deepseek.com</bdi> شوید و یک بار بوکمارکلت داخل صفحه را بزنید. توکن ذخیره میشود و نیازی به تایپ رمز در ترمینال نیست.</p>
-
-<p dir="rtl" align="right">اسنیپتprovider را از <bdi dir="ltr">opencode-provider.json</bdi> به شیء <bdi dir="ltr">providers</bdi> در <bdi dir="ltr">~/.config/opencode/opencode.jsonc</bdi> اضافه کنید:</p>
-
-```bash
-python3 -c "import json;json.load(open('$HOME/.config/opencode/opencode.jsonc'));print('config OK')"
+curl -s http://127.0.0.1:8202/health
 opencode models --standalone | grep deepseek-web
 ```
 
