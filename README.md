@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/shen-emblem.svg" alt="SHΞN emblem" width="92" />
+  <img src="docs/assets/Picsart_26-08-12_03-35-27-014.png" alt="SHΞN emblem" width="92" />
   <br />
   <img src="docs/assets/neon-header.svg" alt="Oh-My-Harness — SHΞN DeepSeek Web Bridge" width="100%" />
 </div>
@@ -130,5 +130,5 @@ opencode models --standalone | grep deepseek-web
 <div dir="ltr" align="center">
   <sub>Designed and crafted for focused conversations and code · SHΞЯVIN™</sub>
   <br />
-  <sub>☬Exclusive SHΞN™ made — SHΞЯVIN™ | SHΞN™</sub>
+  <sub>☬ Exclusive SHΞN™ made </sub>
 </div>
