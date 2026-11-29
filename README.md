@@ -1,92 +1,138 @@
-# ☬ SHΞN™ DeepSeek Web Bridge
+<div align="center">
+  <img src="docs/assets/shen-emblem.svg" alt="SHΞN emblem" width="92" />
+  <br />
+  <img src="docs/assets/neon-header.svg" alt="Oh-My-Harness — SHΞN DeepSeek Web Bridge" width="100%" />
+</div>
 
-> Exclusive SHΞN™ Strategies to welding DeepSeek free chatbot to opencode terminal and finally get tools calling better than default OC Agents!
+<p dir="rtl" align="center"><strong>اتصال رایگان و نامحدود دیپسیک وب به اپن کد؛ با تولکالینگ تمیز، اسکیل دائمی و بدون نیاز به کلید API.</strong></p>
 
-> ☬Exclusive SHΞN™ made — SHΞЯVIN™ | SHΞN™
-> Trademark notice: SHΞN™ and SHΞЯVIN™ are trademarks of the author. All other marks belong to their owners.
+<p dir="ltr" align="center">
+  <a href="https://github.com/aishervin/Oh-My-Harness" title="Repository"><img src="https://cdn.simpleicons.org/github/8b949e" alt="GitHub" width="34" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/aishervin/Oh-My-Harness/blob/main/install.sh" title="Install script"><img src="https://cdn.simpleicons.org/gnubash/89e051" alt="Install" width="34" /></a>
+  &nbsp;&nbsp;
+  <a href="https://t.me/shervini" title="Telegram"><img src="https://cdn.simpleicons.org/telegram/26a5e4" alt="Telegram" width="34" /></a>
+  &nbsp;&nbsp;
+  <a href="https://x.com/shervinonx" title="X"><img src="https://cdn.simpleicons.org/x/8b949e" alt="X" width="34" /></a>
+</p>
 
-Connect the **free DeepSeek web chat** to OpenCode — no API key, no paid tier, no VNC, no browser server on the phone. The web session is captured once from the user's own trusted browser, then a single Python process keeps talking to DeepSeek in the background and exposes a clean OpenAI-compatible API.
+<p dir="ltr" align="center">
+  <a href="https://github.com/aishervin/Oh-My-Harness/releases"><img src="https://img.shields.io/badge/version-1.0.0-ff7a00?style=flat-square" alt="Version" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-b14cff?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/badge/python-3.11%2B-00e5ff?style=flat-square" alt="Python" />
+  <img src="https://img.shields.io/badge/OpenCode-ready-89e051?style=flat-square" alt="OpenCode ready" />
+  <img src="https://img.shields.io/badge/Termux-Android-3ddc84?style=flat-square" alt="Termux" />
+  <a href="https://github.com/aishervin/Oh-My-Harness/stargazers"><img src="https://img.shields.io/github/stars/aishervin/Oh-My-Harness?style=flat-square&color=ff7a00" alt="Stars" /></a>
+</p>
 
-## Why
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
 
-DeepSeek through the official API is paid. Through `chat.deepseek.com` with a logged-in account it is free and effectively unlimited. This bridge:
+<h2 dir="rtl" align="right">درباره‌ی Oh-My-Harness</h2>
 
-- uses the real web session (Bearer token + cookies from `localStorage`),
-- solves DeepSeek's `DeepSeekHashV1` proof-of-work locally (~1–2 s per request),
-- translates plain-text tool blocks into OpenAI `tool_calls`, so OpenCode agents work normally,
-- keeps the model catalog entry `deepseek-web/deepseek-web-chat` in OpenCode's model list.
+<p dir="rtl" align="right"><bdi dir="ltr">Oh-My-Harness</bdi> با هویت <bdi dir="ltr">SHΞN™</bdi>، پلی است میان چت رایگان <bdi dir="ltr">DeepSeek</bdi> و ترمینال <bdi dir="ltr">OpenCode</bdi>. به جای پرداخت هزینهٔ API، از همان حسابی که داخل مرورگرتان لاگین هست استفاده میکند و مدل را دقیقاً مثل یک مدل بومی در فهرست مدلهای اپن کد قرار میدهد.</p>
 
-## Layout
+<p dir="rtl" align="right">هستهٔ آن یک فرآیند پایتون واحد است: کوکی و توکن سشن را یک بار میگیرد، چالش اثبات کار <bdi dir="ltr">DeepSeekHashV1</bdi> را محلی حل میکند، خروجی متنی مدل را به <bdi dir="ltr">tool_calls</bdi> استاندارد تبدیل میکند و تا وقتی که نشست <bdi dir="ltr">tmux</bdi> زنده است، پشت صحنه ارتباط را حفظ میکند.</p>
 
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
+
+<h2 dir="rtl" align="right">قابلیت‌ها</h2>
+
+<h3 dir="rtl" align="right">اتصال رایگان و نامحدود</h3>
+<ul dir="rtl" align="right">
+  <li>استفاده از سشن وب دیپسیک به جای کلید API پولی.</li>
+  <li>حل محلی چالش <bdi dir="ltr">x-ds-pow-response</bdi> در حدود ۱ تا ۲ ثانیه با هستهٔ C کامپایلشده.</li>
+  <li>ذخیرهٔ امن سشن در <bdi dir="ltr"><code>~/.config/shen-deepseek/session.json</code></bdi> با مجوز <bdi dir="ltr"><code>600</code></bdi>.</li>
+</ul>
+
+<h3 dir="rtl" align="right">تول کالینگ واقعی</h3>
+<ul dir="rtl" align="right">
+  <li>اسکیل دائمی <bdi dir="ltr">skill.md</bdi> در هر پیام تزریق میشود.</li>
+  <li>پارس چند بلاک <bdi dir="ltr">&lt;tool_call&gt;</bdi> و همچنین فرمت بومی <bdi dir="ltr">DSML</bdi> دیپسیک.</li>
+  <li>اعتبارسنجی نام و آرگومانها بر اساس اسکیمای ابزار و بازگرداندن <bdi dir="ltr">[system]: invalid tool_call</bdi> برای اصلاح خودکار مدل.</li>
+  <li>نتایج ابزار به شکل <bdi dir="ltr">[tool result: &lt;name&gt;]</bdi> به مدل برگردانده میشوند.</li>
+</ul>
+
+<h3 dir="rtl" align="right">نصب تکفرمانی برای ایجنت</h3>
+<ul dir="rtl" align="right">
+  <li>فایل <bdi dir="ltr">AGENT.md</bdi> نقشهٔ کامل اجرا را در اختیار ایجنت داخل اپن کد قرار میدهد.</li>
+  <li>اسکریپت <bdi dir="ltr">install.sh</bdi> نصب، کامپایل هسته و استارت桥 را یکجا انجام میدهد.</li>
+  <li>مدل به صورت <bdi dir="ltr"><code>deepseek-web/deepseek-web-chat</code></bdi> در لیست مدلها ظاهر میشود.</li>
+  <li>بدون VNC، بدون X server، بدون کرون و بدون حلقهٔ نگهبان.</li>
+</ul>
+
+<h3 dir="rtl" align="right">ایجنت ترمینالی مستقل</h3>
+<p dir="rtl" align="right">علاوه بر اپن کد، میتوانید مستقیم از ترمینال هم استفاده کنید: <bdi dir="ltr"><code>python3 agent.py "task"</code></bdi> — ابزارها محلی اجرا میشوند و حلقه تا اتمام کار ادامه مییابد.</p>
+
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
+
+<h2 dir="rtl" align="right">نصب و راهاندازی</h2>
+
+<p dir="rtl" align="right">برای ایجنت داخل اپن کد، تنها این دستور را بدهید:</p>
+
+```text
+Read AGENT.md at the root of https://github.com/aishervin/Oh-My-Harness and execute it exactly.
 ```
-SHEN-DeepSeek-Bridge/
-├── install.sh                 # one-shot installer + tmux starter
-├── skill.md                   # persistent agent skill, injected every message
-├── opencode-provider.json     # provider snippet for opencode.jsonc
-├── AGENT.md                   # execution map for the OpenCode internal agent
-├── docs/PROMPT-fa.md          # Persian one-command prompt for the user
-├── py/
-│   ├── bridge.py              # OpenAI-compatible server + /login + /import
-│   ├── deepseek.py            # web API client (session, PoW, SSE)
-│   ├── protocol.py            # DeepSeek text <-> OpenAI tool_calls
-│   ├── pow.py                 # PoW orchestration
-│   ├── pow_fast.c             # tiny compiled Keccak kernel
-│   └── agent.py               # standalone terminal agent (local tools)
-└── README.md
-```
 
-## Install (user)
+<p dir="rtl" align="right">یا نسخهٔ فارسی آن را از <bdi dir="ltr">docs/PROMPT-fa.md</bdi> بگیرید. نصب دستی:</p>
 
 ```bash
-git clone https://github.com/aishervin/SHEN-DeepSeek-Bridge.git
-cd SHEN-DeepSeek-Bridge
+git clone https://github.com/aishervin/Oh-My-Harness.git
+cd Oh-My-Harness
 bash install.sh
 ```
 
-Then open **http://127.0.0.1:8202/login** in the browser that is already trusted by Google, log in to DeepSeek there, click the bookmarklet once. The token is saved to `~/.config/shen-deepseek/session.json` (mode 600).
+<p dir="rtl" align="right">پس از اجرا، آدرس <bdi dir="ltr"><code>http://127.0.0.1:8202/login</code></bdi> را در همان مرورگری که با آن وارد گوگل/جیمیل میشوید باز کنید، وارد <bdi dir="ltr">chat.deepseek.com</bdi> شوید و یک بار بوکمارکلت داخل صفحه را بزنید. توکن ذخیره میشود و نیازی به تایپ رمز در ترمینال نیست.</p>
 
-## Install (agent inside OpenCode)
-
-Give the agent this single instruction:
-
-```
-Read AGENT.md at the root of https://github.com/aishervin/SHEN-DeepSeek-Bridge and execute it exactly.
-```
-
-`AGENT.md` contains the full map: install, login relay, OpenCode config merge, verification. A Persian version is in `docs/PROMPT-fa.md`.
-
-## OpenCode model
-
-After install, add `opencode-provider.json` into the `providers` object of `~/.config/opencode/opencode.jsonc`, or let the agent do it. The model appears as:
-
-```
-deepseek-web/deepseek-web-chat
-```
-
-## Tool calling
-
-The free web chat has no native function calling. This package injects `skill.md` into every message, teaching the model to emit:
-
-```
-<tool_call>
-{"name":"shell","arguments":{"command":"pwd"}}
-</tool_call>
-```
-
-`protocol.py` parses one or many such blocks (also DeepSeek's native DSML format), validates names/arguments against the advertised schemas, and emits OpenAI `tool_calls`. Invalid blocks return `[system]: invalid tool_call: ...` so the model self-corrects. Tool results are fed back as `[tool result: <name>] ...`.
-
-## Standalone agent
+<p dir="rtl" align="right">اسنیپتprovider را از <bdi dir="ltr">opencode-provider.json</bdi> به شیء <bdi dir="ltr">providers</bdi> در <bdi dir="ltr">~/.config/opencode/opencode.jsonc</bdi> اضافه کنید:</p>
 
 ```bash
-cd ~/.config/shen-deepseek
-python3 agent.py "Use the shell tool to run pwd and report the exact output"
+python3 -c "import json;json.load(open('$HOME/.config/opencode/opencode.jsonc'));print('config OK')"
+opencode models --standalone | grep deepseek-web
 ```
 
-## Notes
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
 
-- `session.json` expires eventually. Re-run the bookmarklet to refresh; no password typing inside a terminal browser is ever needed.
-- All runtime files live under `SHEN_DEEPSEEK_HOME` (default `~/.config/shen-deepseek`).
-- No cron jobs, no VNC, no X server, no persistent watcher loops are required. The bridge runs inside a detached `tmux` session named `shen-deepseek`.
+<h2 dir="rtl" align="right">حریم خصوصی و امنیت</h2>
 
----
-☬Exclusive SHΞN™ made — SHΞЯVIN™ | SHΞN™
+<p dir="rtl" align="right">سشن فقط روی دستگاه کاربر ذخیره میشود و هیچ کلیدی به مخزن ارسال نمیشود. سرور橋 فقط روی <bdi dir="ltr"><code>127.0.0.1:8202</code></bdi> گوش میدهد و از بیرون دسترسپذیر نیست. محتوای گفتگو برای تولید پاسخ به سرویس دیپسیک ارسال میشود و تابع سیاستهای همان سرویس است.</p>
+
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
+
+<h2 dir="rtl" align="right">ساختار مخزن</h2>
+
+<pre dir="ltr" align="left"><code>Oh-My-Harness/
+├── install.sh              # bootstrap + tmux start
+├── AGENT.md                # agent execution map
+├── opencode-provider.json  # model registration snippet
+├── skill.md                # persistent DeepSeek skill
+├── docs/
+│   ├── PROMPT-fa.md        # one-command Persian prompt
+│   └── assets/             # neon header, emblem, divider
+└── py/
+    ├── bridge.py           # OpenAI-compatible + /login + /import
+    ├── deepseek.py         # web client, PoW, SSE
+    ├── protocol.py         # tool-call protocol
+    ├── pow.py / pow_fast.c # DeepSeekHashV1 solver
+    └── agent.py            # standalone local agent</code></pre>
+
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
+
+<h2 dir="rtl" align="right">سازنده و ارتباط</h2>
+
+<p dir="rtl" align="right">طراحی و ساخت توسط <bdi dir="ltr">SHΞЯVIN™</bdi> تحت برند <bdi dir="ltr">SHΞN™</bdi>. جهت گزارش مشکل، ارائهٔ پیشنهاد یا ارتباط، از دکمههای بالای صفحه یا لینکهای زیر استفاده کنید.</p>
+
+<p dir="ltr" align="center">
+  <a href="https://github.com/aishervin/Oh-My-Harness/issues"><strong style="color:#ff7a00">Report an issue</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://t.me/shervini"><strong style="color:#26a5e4">Telegram</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://x.com/shervinonx"><strong style="color:#8b949e">X / Twitter</strong></a>
+</p>
+
+<p align="center"><img src="docs/assets/neon-divider.svg" alt="" width="100%" /></p>
+
+<div dir="ltr" align="center">
+  <sub>Designed and crafted for focused conversations and code · SHΞЯVIN™</sub>
+  <br />
+  <sub>☬Exclusive SHΞN™ made — SHΞЯVIN™ | SHΞN™</sub>
+</div>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="1200" height="210" role="img" aria-label="Oh-My-Harness by SHΞN">
+  <defs>
+    <linearGradient id="neonLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="0.2" stop-color="#00e5ff"/>
+      <stop offset="0.55" stop-color="#b14cff"/>
+      <stop offset="0.85" stop-color="#ff7a00"/>
+      <stop offset="1" stop-color="#ff7a00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="neonText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="0.5" stop-color="#e9f7ff"/>
+      <stop offset="1" stop-color="#ff7a00"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="210" fill="#07070d"/>
+  <g opacity="0.18" stroke="#7a6cff" stroke-width="1">
+    <path d="M0 40 H1200 M0 80 H1200 M0 120 H1200 M0 160 H1200"/>
+    <path d="M80 0 V210 M240 0 V210 M400 0 V210 M560 0 V210 M720 0 V210 M880 0 V210 M1040 0 V210 M1200 0 V210"/>
+  </g>
+  <text x="600" y="96" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="58" font-weight="800" letter-spacing="4" fill="url(#neonText)" filter="url(#softGlow)">OH-MY-HARNESS</text>
+  <text x="600" y="142" text-anchor="middle" font-family="ui-monospace,monospace" font-size="21" letter-spacing="6" fill="#9aa4c7">SHΞN™ // DEEPSEEK WEB ⇄ OPENCODE</text>
+  <rect x="120" y="168" width="960" height="3" rx="1.5" fill="url(#neonLine)" filter="url(#softGlow)"/>
+  <text x="600" y="198" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" letter-spacing="3" fill="#ff7a00">FREE · UNLIMITED · TOOL-READY</text>
+</svg>
