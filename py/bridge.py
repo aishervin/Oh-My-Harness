@@ -43,7 +43,11 @@ input{width:100%;padding:.7rem;box-sizing:border-box;border:1px solid #ccc;borde
 <pre><a href="javascript:(()=>{var t='';try{t=JSON.parse(localStorage.getItem('userToken')||'{}').value||''}catch(e){}var c=document.cookie||'';var u=navigator.userAgent;fetch('http://127.0.0.1:8202/import',{method:'POST',mode:'no-cors',headers:{'content-type':'text/plain'},body:JSON.stringify({token:t,cookie:c,ua:u})});prompt('SHΞN™ — token copied:',t)})()">SHΞN™ Capture DeepSeek Session</a></pre></li>
 <li>Come back here — you should see <span class="ok">CONNECTED</span>.</li>
 </ol>
-<p>Mobile fallback: if bookmarklets are unavailable, copy the token shown by the prompt and paste it below.</p>
+<p class="warn"><b>On a phone / Brave Android bookmarklets usually don't work.</b>
+Use the VNC login desktop instead: start it with <code>bash install.sh --vnc</code>, open
+<a href="http://127.0.0.1:6080/vnc.html">http://127.0.0.1:6080/vnc.html</a>
+(password <code>dsvnc2026</code>), log in there, then run <code>node capture.mjs</code>.</p>
+<p>Or paste the token manually below (from any browser where you are logged in):</p>
 <input id="tok" placeholder="Paste DeepSeek user token">
 <button onclick="post()">Save token</button>
 <p id="msg"></p>
@@ -172,11 +176,15 @@ class Handler(BaseHTTPRequestHandler):
                     if "=" in pair:
                         n, v = pair.strip().split("=", 1)
                         cookies.append({"name": n, "value": v, "domain": ".deepseek.com"})
+            if isinstance(data.get("cookies"), list):
+                cookies = data["cookies"]
+            headers = data.get("headers") if isinstance(data.get("headers"), dict) else \
+                {"user-agent": str(data.get("ua") or "")}
             payload = {
                 "captured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "authorization": token.replace("Bearer ", "").strip(),
                 "cookies": cookies,
-                "headers": {"user-agent": str(data.get("ua") or "")},
+                "headers": headers,
             }
             SESSION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2))
             os.chmod(SESSION_FILE, 0o600)

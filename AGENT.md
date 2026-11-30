@@ -6,7 +6,7 @@ You are the agent inside OpenCode. Execute these steps in order. The human shoul
 
 ## 0. Rules
 
-- Do NOT use VNC, Xvnc, noVNC or a browser server.
+- Default path is no VNC. Use VNC **only** when the human is on a phone / a browser without bookmarklets (Brave Android, Termux): run `bash install.sh --vnc`.
 - Do NOT create cron entries or watcher loops.
 - Do NOT kill processes. If port 8202 is already serving, leave it alone.
 - Do NOT ask the human to edit JSON or copy config. You do it yourself.
@@ -52,10 +52,23 @@ Then send this exact message to the human (Persian):
 مرورگر را بالا آوردم. لطفاً داخل صفحهٔ DeepSeek که باز شد، لاگین کن. سپس به تب/page ی http://127.0.0.1:8202/login برو و دکمهٔ بوکمارکلت «SHΞN™ Capture DeepSeek Session» رو بزن. هیچچیزی لازم نیست کپی کنی — توکن بهطور خودکار ذخیره میشود.
 ```
 
-If bookmarklets are unavailable in their browser, add:
+If bookmarklets are unavailable in their browser (phones, Brave Android, Termux), use the VNC branch instead of the bookmarklet instructions above:
+
+```bash
+bash install.sh --vnc
+```
+
+Then send this exact message to the human (Persian):
 
 ```
-اگر بوکمارکلت در مرورگرت کار نمیکند، فقط همان صفحهٔ /login پایینتر فیلدی دارد: توکنی را که DeepSeek در پنجرهٔ prompt نشان میدهد در همان فیلد بچسبان و دکمهٔ Save token را بزن.
+مرورگر مخصوص موبایل بالا آمد. لطفاً توی مرورگر گوشیت آدرس http://127.0.0.1:6080/vnc.html رو باز کن و رمز dsvnc2026 رو بزن. توی پنجرهٔ Chromium داخلش وارد حساب DeepSeek شو. وقتی لاگین تموم شد بهم بگو تا توکن رو خودم بگیرم و ذخیره کنم.
+```
+
+After the human confirms login, capture the session yourself:
+
+```bash
+node "$HOME/.config/shen-deepseek/capture.mjs"
+curl -s http://127.0.0.1:8202/health   # must show "token": "set"
 ```
 
 ## 4. Human does only this
@@ -122,7 +135,7 @@ Tell the human: model name, that the browser login is done, and that tool calls 
 ## Persian one-command prompt
 
 ```
-دستورالعمل موجود در AGENT.md مخزن https://github.com/aishervin/Oh-My-Harness رو دقیقاً اجرا کن. خودت مرورگر رو با آدرس دیپسیک بالا بیار، به کاربر بگو لاگین کنه و دکمهٔ بوکمارکلت رو بزنه، سپس اسنیپت مدل رو خودت توی opencode.jsonc ادغام کن و تولکالینگ رو تست کن. از VNC، کرون و کیل پروسها استفاده نکن.
+دستورالعمل موجود در AGENT.md مخزن https://github.com/aishervin/Oh-My-Harness رو دقیقاً اجرا کن. خودت مرورگر رو با آدرس دیپسیک بالا بیار، به کاربر بگو لاگین کنه و دکمهٔ بوکمارکلت رو بزنه، سپس اسنیپت مدل رو خودت توی opencode.jsonc ادغام کن و تولکالینگ رو تست کن. اگر کاربر روی گوشی/ترمونیکس است یا مرورگرش بوکمارکلت ندارد (مثل Brave Android)، بهجای بوکمارکلت از `bash install.sh --vnc` و سپس `node capture.mjs` استفاده کن. از کرون و کیل پروسها استفاده نکن.
 ```
 
 ---

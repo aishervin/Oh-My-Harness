@@ -57,7 +57,7 @@
   <li>فایل <bdi dir="ltr">AGENT.md</bdi> نقشهٔ کامل اجرا را در اختیار ایجنت داخل اپن کد قرار میدهد.</li>
   <li>اسکریپت <bdi dir="ltr">install.sh</bdi> نصب، کامپایل هسته و استارت桥 را یکجا انجام میدهد.</li>
   <li>مدل به صورت <bdi dir="ltr"><code>deepseek-web/deepseek-web-chat</code></bdi> در لیست مدلها ظاهر میشود.</li>
-  <li>بدون VNC، بدون X server، بدون کرون و بدون حلقهٔ نگهبان.</li>
+  <li>پیشفرض بدون VNC و کرون است؛ حالت VNC اختیاری فقط برای موبایل/مرورگرهایی است که بوکمارکلت ندارند (<bdi dir="ltr"><code>bash install.sh --vnc</code></bdi>).</li>
 </ul>
 
 <h3 dir="rtl" align="right">ایجنت ترمینالی مستقل</h3>
@@ -79,6 +79,20 @@ Read AGENT.md at the root of https://github.com/aishervin/Oh-My-Harness and exec
 
 <p dir="rtl" align="right"><b>کاری که فقط شما انجام میدهد:</b> ایجنت مرورگر را بالا میآورد و به شما میگوید «در صفحهٔ DeepSeek لاگین کن و دکمهٔ بوکمارکلت «SHΞN™ Capture DeepSeek Session» را بزن». همین. **هیچچیزی برای کپی کردن وجود ندارد** — توکن بهطور خودکار به سرور محلی ارسال و ذخیره میشود. اگر مرورگر بوکمارکلت را پشتیبانی نکند، ایجنت به شما میگوید فقط همان توکن نمایشدادهشده را در فیلد صفحهٔ <bdi dir="ltr">/login</bdi> بچسبانید.</p>
 
+<h3 dir="rtl" align="right">حالت موبایل / مرورگرهای بدون بوکمارکلت (Brave Android, Termux)</h3>
+<p dir="rtl" align="right">بوکمارکلت روی گوشیها معمولاً کار نمیکند و مرورگرهای موبایل کنسول-js هم ندارند تا <bdi dir="ltr"><code>userToken</code></bdi> را از <bdi dir="ltr"><code>localStorage</code></bdi> بگیرند. در این حالت نصب را با پرچم VNC انجام بده:</p>
+
+```bash
+bash install.sh --vnc
+```
+
+<p dir="rtl" align="right">سپس:</p>
+<ol dir="rtl" align="right">
+  <li>در مرورگر گوشی باز کن: <bdi dir="ltr"><code>http://127.0.0.1:6080/vnc.html</code></bdi> (رمز: <code>dsvnc2026</code>)</li>
+  <li>داخل پنجرهٔ Chromium که بالا آمده، وارد حساب DeepSeek شو.</li>
+  <li>اجرا کن: <bdi dir="ltr"><code>node ~/.config/shen-deepseek/capture.mjs</code></bdi> — توکن و کوکیها خودکار ذخیره و bridge رفرش میشود.</li>
+</ol>
+
 <p dir="rtl" align="right">تایید نهایی توسط ایجنت:</p>
 
 ```bash
@@ -97,8 +111,11 @@ opencode models --standalone | grep deepseek-web
 <h2 dir="rtl" align="right">ساختار مخزن</h2>
 
 <pre dir="ltr" align="left"><code>Oh-My-Harness/
-├── install.sh              # bootstrap + tmux start
+├── install.sh              # bootstrap + tmux start (--vnc for mobile)
 ├── AGENT.md                # agent execution map
+├── scripts/
+│   ├── vnc-start.sh        # optional Xvnc + Chromium(CDP) + noVNC
+│   └── capture.mjs         # CDP session capture -> session.json
 ├── opencode-provider.json  # model registration snippet
 ├── skill.md                # persistent DeepSeek skill
 ├── docs/

@@ -7,10 +7,18 @@ SRC="$(cd "$(dirname "$0")" && pwd)"
 HOME_DIR="${SHEN_DEEPSEEK_HOME:-$HOME/.config/shen-deepseek}"
 PORT="${SHEN_DEEPSEEK_PORT:-8202}"
 SESSION="shen-deepseek"
+VNC="${SHEN_DEEPSEEK_VNC:-0}"
+for arg in "$@"; do
+  [ "$arg" = "--vnc" ] && VNC=1
+done
 
 mkdir -p "$HOME_DIR" "$HOME_DIR/skills"
 cp "$SRC"/py/*.py "$SRC"/py/*.c "$HOME_DIR"/
 cp "$SRC"/skill.md "$HOME_DIR"/skill.md
+if [ -d "$SRC/scripts" ]; then
+  cp "$SRC"/scripts/* "$HOME_DIR"/
+  chmod +x "$HOME_DIR"/*.sh 2>/dev/null || true
+fi
 
 if [ ! -f "$HOME_DIR/session.json" ]; then
   printf '%s\n' '{"authorization":"","cookies":[],"headers":{}}' > "$HOME_DIR/session.json"
@@ -40,8 +48,22 @@ sleep 2
 curl -sf -m 5 "http://127.0.0.1:$PORT/health" || true
 echo
 echo "☬ SHΞN™ DeepSeek Web Bridge ready."
-echo "Open this URL in your normal browser (the one already trusted by Google):"
-echo "  http://127.0.0.1:$PORT/login"
-echo "Log in to chat.deepseek.com there, click the bookmarklet, and you are done."
+if [ "$VNC" = "1" ]; then
+  echo
+  echo "Mobile login mode (--vnc):"
+  bash "$HOME_DIR/vnc-start.sh"
+  echo
+  echo "1) Open  http://127.0.0.1:${SHEN_DEEPSEEK_VNC_PORT:-6080}/vnc.html"
+  echo "   Password: ${SHEN_DEEPSEEK_VNC_PASS:-dsvnc2026}"
+  echo "2) Log in to DeepSeek in the Chromium window."
+  echo "3) Run:   node \"$HOME_DIR/capture.mjs\""
+else
+  echo "Open this URL in your normal browser (the one already trusted by Google):"
+  echo "  http://127.0.0.1:$PORT/login"
+  echo "Log in to chat.deepseek.com there, click the bookmarklet, and you are done."
+  echo
+  echo "On phones / browsers without bookmarklets (Brave Android etc.), rerun:"
+  echo "  bash install.sh --vnc"
+fi
 echo
 echo "☬Exclusive SHΞN™ made — SHΞЯVIN™ | SHΞN™"
