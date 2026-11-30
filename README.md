@@ -90,7 +90,7 @@ bash install.sh --vnc
 <ol dir="rtl" align="right">
   <li>در مرورگر گوشی باز کن: <bdi dir="ltr"><code>http://127.0.0.1:6080/vnc.html</code></bdi> (رمز: <code>dsvnc2026</code>)</li>
   <li>داخل پنجرهٔ Chromium که بالا آمده، وارد حساب DeepSeek شو.</li>
-  <li>اجرا کن: <bdi dir="ltr"><code>node ~/.config/shen-deepseek/capture.mjs</code></bdi> — توکن و کوکیها خودکار ذخیره و bridge رفرش میشود.</li>
+  <li>ایجنت در همان لحظه <bdi dir="ltr"><code>node ~/.config/shen-deepseek/capture.mjs --watch</code></bdi> را در پشت صحنه اجرا میکند؛ به محض لاگین، توکن و کوکیها خودکار ذخیره و bridge رفرش میشود — نیازی به گفتن چیزی نیست.</li>
 </ol>
 
 <p dir="rtl" align="right">تایید نهایی توسط ایجنت:</p>

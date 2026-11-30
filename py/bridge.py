@@ -46,7 +46,7 @@ input{width:100%;padding:.7rem;box-sizing:border-box;border:1px solid #ccc;borde
 <p class="warn"><b>On a phone / Brave Android bookmarklets usually don't work.</b>
 Use the VNC login desktop instead: start it with <code>bash install.sh --vnc</code>, open
 <a href="http://127.0.0.1:6080/vnc.html">http://127.0.0.1:6080/vnc.html</a>
-(password <code>dsvnc2026</code>), log in there, then run <code>node capture.mjs</code>.</p>
+(password <code>dsvnc2026</code>) — OpenCode starts <code>node capture.mjs --watch</code> and saves the session automatically the moment you log in.</p>
 <p>Or paste the token manually below (from any browser where you are logged in):</p>
 <input id="tok" placeholder="Paste DeepSeek user token">
 <button onclick="post()">Save token</button>

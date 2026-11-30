@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // ☬Exclusive SHΞN™ made — SHΞЯVIN™ | SHΞN™
 // Capture the logged-in DeepSeek web session over CDP and hand it to the bridge.
-// Requires Node >= 22 (global WebSocket). Run after logging in via vnc-start.sh.
+//   node capture.mjs            -> one-shot (already logged in)
+//   node capture.mjs --watch    -> wait for the human to log in, then save automatically
+// Requires Node >= 22 (global WebSocket).
 import { writeFileSync, chmodSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -10,7 +12,11 @@ const HOME_DIR = process.env.SHEN_DEEPSEEK_HOME || join(homedir(), ".config/shen
 const OUT = join(HOME_DIR, "session.json");
 const PORT = process.env.SHEN_DEEPSEEK_PORT || "8202";
 const CDP = `http://127.0.0.1:${process.env.SHEN_DEEPSEEK_CDP_PORT || "9222"}`;
+const WATCH = process.argv.includes("--watch") || process.env.SHEN_CAPTURE_WATCH === "1";
+const TIMEOUT_MS = Number(process.env.SHEN_CAPTURE_TIMEOUT_MS || 15 * 60 * 1000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function log(...a) { console.log("[capture]", ...a); }
 
 function connect(wsUrl) {
   return new Promise((resolve, reject) => {
@@ -39,22 +45,60 @@ function connect(wsUrl) {
   });
 }
 
+const PROBE = `(() => {
+  const keys = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && /token|auth|session|user/i.test(k)) keys[k] = localStorage.getItem(k);
+  }
+  let t = "";
+  try { t = JSON.parse(localStorage.getItem("userToken") || "{}").value || ""; } catch (e) {}
+  return { keys, token: t, cookie: document.cookie, url: location.href };
+})()`;
+
+function tokenFrom(info) {
+  if (info?.token) return String(info.token);
+  const found = Object.values(info?.keys || {}).find(
+    (v) => typeof v === "string" && /^(Bearer\s+)?ey[A-Za-z0-9_-]+\./i.test(v)
+  );
+  return found ? String(found) : "";
+}
+
 (async () => {
   const targets = await (await fetch(`${CDP}/json/list`)).json();
   const page = targets.find((t) => t.type === "page" && t.url.includes("chat.deepseek.com"))
             || targets.find((t) => t.type === "page");
   if (!page) throw new Error("No Chromium page found — run vnc-start.sh first");
-  console.log(`[capture] page: ${page.url}`);
+  log(`page: ${page.url}`);
 
   const { send, events, close } = await connect(page.webSocketDebuggerUrl);
   await send("Network.enable");
   await send("Runtime.enable");
   await send("Page.enable");
 
-  // Reload so DeepSeek re-emits /api/v0/* requests carrying its real headers.
-  await send("Page.reload", { ignoreCache: false }).catch(() => {});
-  console.log("[capture] reloading to sniff request headers…");
-  await sleep(9000);
+  let info;
+  if (WATCH) {
+    log("waiting for login (auto-capture will save the session the moment it appears)…");
+    const deadline = Date.now() + TIMEOUT_MS;
+    while (Date.now() < deadline) {
+      const r = await send("Runtime.evaluate", { expression: PROBE, returnByValue: true });
+      info = r?.result?.value || {};
+      if (tokenFrom(info)) break;
+      await sleep(3_000);
+    }
+    if (!tokenFrom(info)) {
+      log(`TIMEOUT — no token after ${Math.round(TIMEOUT_MS / 60000)} min. Check the VNC window.`);
+      close();
+      process.exit(2);
+    }
+    log("login detected — capturing session now");
+  } else {
+    await send("Page.reload", { ignoreCache: false }).catch(() => {});
+    log("reloading to sniff request headers…");
+    await sleep(9_000);
+    const r = await send("Runtime.evaluate", { expression: PROBE, returnByValue: true });
+    info = r?.result?.value || {};
+  }
 
   const captured = {};
   for (const ev of events) {
@@ -68,32 +112,6 @@ function connect(wsUrl) {
     }
   }
 
-  const probe = await send("Runtime.evaluate", {
-    expression: `(() => {
-      const out = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && /token|auth|session|user/i.test(k)) out[k] = localStorage.getItem(k);
-      }
-      return { keys: out, cookie: document.cookie, url: location.href };
-    })()`,
-    returnByValue: true,
-  });
-  const info = probe?.result?.value || {};
-  let lsToken = "";
-  try {
-    const raw = info.keys?.userToken;
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      lsToken = parsed?.value || "";
-    }
-  } catch { /* ignore */ }
-  if (!lsToken) {
-    lsToken = Object.values(info.keys || {}).find(
-      (v) => typeof v === "string" && /^(Bearer\s+)?ey[A-Za-z0-9_-]+\./i.test(v)
-    ) || "";
-  }
-
   const cookieJar = Object.fromEntries(
     String(info.cookie || "").split(";").filter(Boolean).map((c) => {
       const i = c.indexOf("=");
@@ -103,12 +121,12 @@ function connect(wsUrl) {
   const { cookies: allCookies = [] } = await send("Network.getAllCookies");
 
   const auth = String(
-    captured.authorization || lsToken ||
+    captured.authorization || tokenFrom(info) ||
     cookieJar.user_token || cookieJar.token || ""
   ).replace(/^Bearer\s+/i, "").trim();
 
   if (!auth && !allCookies.length) {
-    console.error("[capture] NO SESSION FOUND — log in first at http://127.0.0.1:6080/vnc.html");
+    log("NO SESSION FOUND — log in first at http://127.0.0.1:6080/vnc.html");
     close();
     process.exit(2);
   }
@@ -123,15 +141,16 @@ function connect(wsUrl) {
   };
   writeFileSync(OUT, JSON.stringify(session, null, 2), { mode: 0o600 });
   chmodSync(OUT, 0o600);
-  console.log(`[capture] saved ${OUT}`);
-  console.log(`[capture] token=${auth ? auth.slice(0, 12) + "…" : "none"} cookies=${session.cookies.length}`);
-  console.log(`[capture] sniffed headers: ${Object.keys(captured).join(", ") || "none"}`);
+  log(`saved ${OUT}`);
+  log(`token=${auth ? auth.slice(0, 12) + "…" : "none"} cookies=${session.cookies.length}`);
+  log(`sniffed headers: ${Object.keys(captured).join(", ") || "none"}`);
 
   try {
     const r = await fetch(`http://127.0.0.1:${PORT}/admin/reload`, { method: "POST" });
-    console.log(`[capture] bridge reload: ${r.status} ${(await r.text()).slice(0, 80)}`);
+    log(`bridge reload: ${r.status}`);
   } catch (e) {
-    console.log(`[capture] bridge reload skipped: ${e.message}`);
+    log(`bridge reload skipped: ${e.message}`);
   }
   close();
+  log("CONNECTED");
 })().catch((e) => { console.error("[capture] failed:", e.message); process.exit(1); });

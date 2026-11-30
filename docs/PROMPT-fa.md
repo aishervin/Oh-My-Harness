@@ -5,7 +5,7 @@
 این متن را در چت OpenCode بچسبانید:
 
 ```
-دستورالعمل موجود در AGENT.md مخزن https://github.com/aishervin/Oh-My-Harness رو دقیقاً اجرا کن تا مدل deepseek-web/deepseek-web-chat به لیست مدلهای اپن کد اضافه بشه و فرمانهای tool calling تست بشوند. اگر روی گوشی/ترمونیکس یا مرورگری مثل Brave Android هستی که بوکمارکلت ندارد، از `bash install.sh --vnc` و سپس `node capture.mjs` برای گرفتن سشن استفاده کن. از کرون و کیل کردن پروسها استفاده نکن.
+دستورالعمل موجود در AGENT.md مخزن https://github.com/aishervin/Oh-My-Harness رو دقیقاً اجرا کن تا مدل deepseek-web/deepseek-web-chat به لیست مدلهای اپن کد اضافه بشه و فرمانهای tool calling تست بشوند. اگر روی گوشی/ترمونیکس یا مرورگری مثل Brave Android هستی که بوکمارکلت ندارد، از `bash install.sh --vnc` و سپس `node capture.mjs --watch` استفاده کن تا اپن کد به محض لاگین کردن کاربر، سشن رو خودکار بگیره. از کرون و کیل کردن پروسها استفاده نکن.
 ```
 
 # پرامپت مخصوص دیپسیک (اسکیل دائمی)

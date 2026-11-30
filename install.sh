@@ -56,7 +56,8 @@ if [ "$VNC" = "1" ]; then
   echo "1) Open  http://127.0.0.1:${SHEN_DEEPSEEK_VNC_PORT:-6080}/vnc.html"
   echo "   Password: ${SHEN_DEEPSEEK_VNC_PASS:-dsvnc2026}"
   echo "2) Log in to DeepSeek in the Chromium window."
-  echo "3) Run:   node \"$HOME_DIR/capture.mjs\""
+  echo "3) The session is captured automatically by OpenCode:"
+  echo "     node \"$HOME_DIR/capture.mjs\" --watch"
 else
   echo "Open this URL in your normal browser (the one already trusted by Google):"
   echo "  http://127.0.0.1:$PORT/login"

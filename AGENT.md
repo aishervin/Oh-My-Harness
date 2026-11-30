@@ -61,14 +61,22 @@ bash install.sh --vnc
 Then send this exact message to the human (Persian):
 
 ```
-مرورگر مخصوص موبایل بالا آمد. لطفاً توی مرورگر گوشیت آدرس http://127.0.0.1:6080/vnc.html رو باز کن و رمز dsvnc2026 رو بزن. توی پنجرهٔ Chromium داخلش وارد حساب DeepSeek شو. وقتی لاگین تموم شد بهم بگو تا توکن رو خودم بگیرم و ذخیره کنم.
+مرورگر مخصوص موبایل بالا آمد. لطفاً توی مرورگر گوشیت آدرس http://127.0.0.1:6080/vnc.html رو باز کن و رمز dsvnc2026 رو بزن. توی پنجرهٔ Chromium داخلش وارد حساب DeepSeek شو. به محض اینکه لاگین تموم شد، توکن و کوکیها خودکار توسط اپن کد گرفته و ذخیره میشوند — نیازی به گفتن چیزی نیست.
 ```
 
-After the human confirms login, capture the session yourself:
+Immediately after sending that message, start the auto-capture watcher in the background (do NOT wait for the human to tell you they logged in):
 
 ```bash
-node "$HOME/.config/shen-deepseek/capture.mjs"
-curl -s http://127.0.0.1:8202/health   # must show "token": "set"
+node "$HOME/.config/shen-deepseek/capture.mjs" --watch
+```
+
+It detects the login by itself, saves `session.json`, reloads the bridge and prints `CONNECTED`. Then poll until it is set:
+
+```bash
+for i in $(seq 1 60); do
+  curl -s http://127.0.0.1:8202/health | grep -q '"token": *"set"' && break
+  sleep 5
+done
 ```
 
 ## 4. Human does only this
