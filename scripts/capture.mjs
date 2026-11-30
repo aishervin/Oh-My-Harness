@@ -144,7 +144,10 @@ function tokenFrom(info) {
     captured_at: new Date().toISOString(),
     page: info.url || page.url,
     authorization: auth,
-    cookies: allCookies.map(({ name, value, domain, path }) => ({ name, value, domain, path })),
+    // Only DeepSeek cookies are needed — never export Google/other accounts.
+    cookies: allCookies
+      .filter(({ domain = "" }) => /deepseek\.com$/i.test(String(domain).replace(/^\./, "")))
+      .map(({ name, value, domain, path }) => ({ name, value, domain, path })),
     headers: captured,
     localStorage: info.keys || {},
   };
