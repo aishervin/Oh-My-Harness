@@ -6,7 +6,7 @@ You are the agent inside OpenCode. Execute these steps in order. The human shoul
 
 ## 0. Rules
 
-- Default path is no VNC. Use VNC **only** when the human is on a phone / a browser without bookmarklets (Brave Android, Termux): run `bash install.sh --vnc`.
+- Default path is no VNC. Use VNC **only** when the human is on a phone / a browser without bookmarklets (Brave Android, Termux): run `bash install.sh --vnc`. This automatically installs the VNC dependencies, acquires a wake lock and requests battery-optimization exemption — never suggest third-party browsers (Kiwi etc.) or ask the human to grant permissions manually.
 - Do NOT create cron entries or detached watcher loops. The single allowed exception is the built-in `capture.mjs --watch` started by the agent in step 3.
 - Do NOT kill processes. If port 8202 is already serving, leave it alone.
 - Do NOT ask the human to edit JSON or copy config. You do it yourself.

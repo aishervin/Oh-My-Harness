@@ -14,7 +14,7 @@ git clone https://github.com/aishervin/Oh-My-Harness.git ~/Oh-My-Harness && cd ~
 مرحله ۲ — نصب پل و بالا آوردن دسکتاپ VNC:
 bash install.sh --vnc
 curl -s http://127.0.0.1:8202/health
-باید ok:true و token:missing بدهد (طبیعی است، هنوز لاگین نشده).
+باید ok:true و token:missing بدهد (طبیعی است، هنوز لاگین نشده). اسکریپت خودش بستههای VNC (x11-repo, tigervnc, chromium, openbox, nodejs, noVNC/websockify) را نصب میکند، wake lock میگیرد و مجوز باتری اندروید را درخواست میکند — به کاربر نگو مرورگر دیگری مثل Kiwi نصب کند و مجوزها را دستی نگیر.
 
 مرحله ۳ — بلافاصله واتچر استخراج سشن را در پشت صحنه شروع کن و منتظر نشو که کاربر بگوید لاگین کرد:
 node ~/.config/shen-deepseek/capture.mjs --watch > ~/.config/shen-deepseek/capture-watch.log 2>&1 &

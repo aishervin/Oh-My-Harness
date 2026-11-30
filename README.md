@@ -86,6 +86,8 @@ Read AGENT.md at the root of https://github.com/aishervin/Oh-My-Harness and exec
 bash install.sh --vnc
 ```
 
+<p dir="rtl" align="right">این دستور بهطور خودکار بستههای لازم (<bdi dir="ltr">x11-repo, tigervnc, chromium, openbox, nodejs-lts, noVNC/websockify</bdi>) را نصب میکند، wake lock میگیرد و تنظیم «عدم بهینهسازی باتری» اندروید را درخواست مینماید. **نیازی به نصب مرورگر دیگری (مانند Kiwi) و نه گرفتن دستی مجوزها وجود ندارد** — فقط باید در پنجرهٔ اندروید که ظاهر میشود گزینهٔ <bdi dir="ltr">Don't optimize</bdi> را انتخاب کنی.</p>
+
 <p dir="rtl" align="right">سپس:</p>
 <ol dir="rtl" align="right">
   <li>در مرورگر گوشی باز کن: <bdi dir="ltr"><code>http://127.0.0.1:6080/vnc.html</code></bdi> (رمز: <code>dsvnc2026</code>)</li>
@@ -114,6 +116,7 @@ opencode models --standalone | grep deepseek-web
 ├── install.sh              # bootstrap + tmux start (--vnc for mobile)
 ├── AGENT.md                # agent execution map
 ├── scripts/
+│   ├── setup-vnc.sh        # installs VNC deps + wake lock + battery permission
 │   ├── vnc-start.sh        # optional Xvnc + Chromium(CDP) + noVNC
 │   └── capture.mjs         # CDP session capture -> session.json
 ├── opencode-provider.json  # model registration snippet

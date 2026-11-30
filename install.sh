@@ -50,7 +50,8 @@ echo
 echo "☬ SHΞN™ DeepSeek Web Bridge ready."
 if [ "$VNC" = "1" ]; then
   echo
-  echo "Mobile login mode (--vnc):"
+  echo "Mobile login mode (--vnc): installing VNC dependencies + permissions…"
+  bash "$HOME_DIR/setup-vnc.sh" || true
   bash "$HOME_DIR/vnc-start.sh"
   echo
   echo "1) Open  http://127.0.0.1:${SHEN_DEEPSEEK_VNC_PORT:-6080}/vnc.html"
