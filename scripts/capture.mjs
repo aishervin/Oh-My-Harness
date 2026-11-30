@@ -53,12 +53,21 @@ const PROBE = `(() => {
   }
   let t = "";
   try { t = JSON.parse(localStorage.getItem("userToken") || "{}").value || ""; } catch (e) {}
-  return { keys, token: t, cookie: document.cookie, url: location.href };
+  let uid = null;
+  const rawUserInfo = localStorage.getItem("__appKit_userInfo");
+  try { uid = JSON.parse(rawUserInfo || "{}").value?.id ?? null; } catch (e) {}
+  const url = location.href;
+  return {
+    keys, token: t, cookie: document.cookie, url, uid,
+    // A stale token can survive logout — require real login evidence too.
+    loggedIn: !!t && !/sign_in|login/i.test(url) && (rawUserInfo === null || !!uid),
+  };
 })()`;
 
 function tokenFrom(info) {
-  if (info?.token) return String(info.token);
-  const found = Object.values(info?.keys || {}).find(
+  if (!info?.loggedIn) return "";
+  if (info.token) return String(info.token);
+  const found = Object.values(info.keys || {}).find(
     (v) => typeof v === "string" && /^(Bearer\s+)?ey[A-Za-z0-9_-]+\./i.test(v)
   );
   return found ? String(found) : "";

@@ -102,7 +102,16 @@ def complete_with_retry(prompt, thinking=False):
             time.sleep(1.5 - gap)
         _last_call = time.time()
         try:
-            return SESSION.completion(prompt, thinking)["full"]
+            full = SESSION.completion(prompt, thinking)["full"]
+            low = full.lower()
+            if "account has been suspended" in low or "violation of user policies" in low \
+                    or "account is suspended" in low:
+                raise RuntimeError(
+                    "DeepSeek account suspended by the provider. "
+                    "Log in with another account or wait until the suspension ends. "
+                    "Raw: " + full[:300]
+                )
+            return full
         except Exception as e:
             last_error = e
             if "CHALLENGE_REQUIRED" in str(e) and attempt < 2:

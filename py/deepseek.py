@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 from pow import make_header
@@ -100,10 +101,25 @@ class Session:
         with urllib.request.urlopen(req, timeout=180) as r:
             for raw in r:
                 line = raw.decode("utf-8", "replace").rstrip("\r\n")
+                if os.environ.get("SHEN_DEBUG_SSE"):
+                    with open(HOME_DIR / "sse-debug.log", "a") as dbg:
+                        dbg.write(line + "\n")
                 if not line.startswith("event:") and not line.startswith("data:"):
                     # Plain JSON error frame (e.g. CHALLENGE_REQUIRED), not SSE.
                     try:
                         err = json.loads(line)
+                        info = err.get("data") if isinstance(err.get("data"), dict) else {}
+                        biz = info.get("biz_code") or err.get("biz_code")
+                        bizmsg = str(info.get("biz_msg") or err.get("biz_msg") or "")
+                        if biz == 5 or "muted" in bizmsg.lower() or "suspend" in str(err).lower():
+                            until = ((info.get("biz_data") or {}).get("mute") or {}).get("mute_until") \
+                                or (info.get("mute") or {}).get("mute_until")
+                            when = datetime.fromtimestamp(until).isoformat(sep=" ", timespec="seconds") \
+                                if until else "unknown"
+                            raise RuntimeError(
+                                f"DeepSeek account suspended/muted until {when} "
+                                f"(biz_code={biz}). Log in with another account or wait."
+                            )
                         if err.get("code", 0) != 0:
                             raise RuntimeError(f"DeepSeek {err.get('code')}: {err.get('msg')} {str(err.get('data', ''))[:300]}")
                     except (ValueError, TypeError):
@@ -113,11 +129,21 @@ class Session:
                     continue
                 if not line.startswith("data:"):
                     continue
+                payload = line[5:].strip()
                 if event in skip_events:
+                    # Provider-level notices (suspension / policy) arrive here.
+                    low = payload.lower()
+                    if event in ("error", "update_chat_status") and (
+                        "suspend" in low or "violation of user policies" in low
+                    ):
+                        raise RuntimeError(
+                            "DeepSeek account suspended by the provider. "
+                            "Log in with another account or wait until the suspension ends. "
+                            "Raw: " + payload[:300]
+                        )
                     event = ""
                     continue
                 event = ""
-                payload = line[5:].strip()
                 if not payload or payload == "[DONE]":
                     continue
                 try:
