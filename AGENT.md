@@ -7,7 +7,7 @@ You are the agent inside OpenCode. Execute these steps in order. The human shoul
 ## 0. Rules
 
 - Default path is no VNC. Use VNC **only** when the human is on a phone / a browser without bookmarklets (Brave Android, Termux): run `bash install.sh --vnc`.
-- Do NOT create cron entries or watcher loops.
+- Do NOT create cron entries or detached watcher loops. The single allowed exception is the built-in `capture.mjs --watch` started by the agent in step 3.
 - Do NOT kill processes. If port 8202 is already serving, leave it alone.
 - Do NOT ask the human to edit JSON or copy config. You do it yourself.
 - Runtime paths use `SHEN_DEEPSEEK_HOME` (default `~/.config/shen-deepseek`).
@@ -37,7 +37,7 @@ Expected `"ok": true` with `"token": "missing"` at this stage. The bridge lives 
 
 ## 3. Open the browser for the human (agent does this)
 
-Launch **both** URLs in the device's default browser:
+On desktop, launch **both** URLs in the device's default browser (on phones/Brave skip this and go straight to the VNC branch below):
 
 ```bash
 # Android / Termux
@@ -81,7 +81,8 @@ done
 
 ## 4. Human does only this
 
-Log in to DeepSeek, then click the bookmarklet (or paste the token if the fallback was needed). Nothing else.
+- Desktop path: log in to DeepSeek, then click the bookmarklet (or paste the token if the fallback was needed).
+- Mobile/VNC path: just open `http://127.0.0.1:6080/vnc.html`, enter the password and log in. Nothing else — the watcher from step 3 captures everything automatically.
 
 ## 5. Wait for the session, then register the model yourself
 
